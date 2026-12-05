@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Venus Sensual | Catálogo de Lencería</title>
+  <style>
+    :root {
+      --bg: #0f0d10;
+      --card: #1a161c;
+      --accent: #d9467a;
+      --text: #f7f4f8;
+      --muted: #b3a7b8;
+      --wa: #25D366;
+      --offer-bg: rgba(37, 211, 102, 0.12);
+      --offer-border: rgba(37, 211, 102, 0.35);
+      --bs-bg: #231d26;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 90px; }
+    header {
+      text-align: center; padding: 28px 16px 20px;
+      background: linear-gradient(180deg, #271324 0%, var(--bg) 100%);
+      border-bottom: 1px solid #2b222e;
+    }
+    header h1 { font-size: 1.8rem; letter-spacing: 2px; text-transform: uppercase; color: #fff; }
+    header p { color: var(--muted); font-size: 0.92rem; margin-top: 6px; }
+    .socials { display: flex; justify-content: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+    .socials a {
+      text-decoration: none; color: #fff; font-size: 0.85rem; font-weight: 600;
+      padding: 9px 16px; border-radius: 999px; background: #2a212e; border: 1px solid #3d2f42;
+      transition: 0.2s;
+    }
+    .socials a.primary { background: var(--wa); color: #05220e; border-color: var(--wa); }
+    .socials a:hover { filter: brightness(1.1); }
+    .info-bar {
+      max-width: 1100px; margin: 14px auto 0; padding: 10px 16px;
+      text-align: center; font-size: 0.82rem; color: #d8cadc;
+      background: #171219; border-radius: 10px; border: 1px solid #2b222e;
+    }
+    .controls { max-width: 1100px; margin: 16px auto 0; padding: 0 16px; display: flex; flex-direction: column; gap: 12px; }
+    #search {
+      width: 100%; padding: 12px 16px; border-radius: 12px; border: 1px solid #352a3a;
+      background: var(--card); color: #fff; font-size: 0.95rem; outline: none;
+    }
+    #search:focus { border-color: var(--accent); }
+    .filters { display: flex; gap: 8px; flex-wrap: wrap; }
+    .filter-btn {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid #3a2e40;
+      background: var(--card); color: var(--muted); cursor: pointer; font-size: 0.85rem;
+    }
+    .filter-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+    .grid {
+      max-width: 1100px; margin: 20px auto; padding: 0 16px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 18px;
+    }
+    .card {
+      background: var(--card); border: 1px solid #2b222e; border-radius: 16px;
+      overflow: hidden; display: flex; flex-direction: column;
+    }
+    .img-box { position: relative; width: 100%; aspect-ratio: 3/4; background: #120f14; overflow: hidden; }
+    .img-box img { width: 100%; height: 100%; object-fit: cover; display: block; cursor: pointer; }
+    .stock-tag {
+      position: absolute; top: 10px; left: 10px; font-size: 0.72rem; font-weight: 700;
+      padding: 4px 9px; border-radius: 999px; background: rgba(217, 70, 122, 0.92); color: #fff;
+      pointer-events: none;
+    }
+    .stock-tag.ok { background: rgba(20, 20, 25, 0.78); border: 1px solid #45374c; }
+    .thumbs {
+      position: absolute; bottom: 10px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 8px; background: rgba(0,0,0,0.62); padding: 6px 11px; border-radius: 999px;
+    }
+    .thumbs button {
+      width: 10px; height: 10px; border-radius: 50%; border: none;
+      background: rgba(255,255,255,0.45); cursor: pointer;
+    }
+    .thumbs button.active { background: var(--accent); transform: scale(1.25); }
+    .info { padding: 14px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
+    .meta { display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--muted); }
+    .badge { background: #2d2233; color: #f3c6d8; padding: 3px 8px; border-radius: 6px; font-weight: 600; }
+    .title { font-size: 0.95rem; font-weight: 600; line-height: 1.35; }
+    .prices { display: flex; flex-direction: column; gap: 6px; margin-top: auto; }
+    .price-offer {
+      background: var(--offer-bg); border: 1px solid var(--offer-border);
+      border-radius: 10px; padding: 8px 10px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .price-offer span { font-size: 0.76rem; color: #9cf0b9; font-weight: 600; }
+    .price-offer strong { font-size: 1.2rem; color: #fff; }
+    .price-bs {
+      background: var(--bs-bg); border-radius: 10px; padding: 7px 10px;
+      font-size: 0.8rem; color: #d5c7da; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .price-bs strong { color: #fff; white-space: nowrap; }
+    .wa-btn {
+      display: block; text-align: center; text-decoration: none; background: var(--wa);
+      color: #05220e; font-weight: 700; padding: 11px; border-radius: 10px; font-size: 0.9rem;
+      transition: 0.2s;
+    }
+    .wa-btn:hover { filter: brightness(1.08); }
+    .status { text-align: center; color: var(--muted); padding: 40px 16px; }
+    footer {
+      max-width: 1100px; margin: 28px auto 0; padding: 16px; text-align: center;
+      font-size: 0.78rem; color: var(--muted); border-top: 1px solid #241c27;
+    }
+    .float-wa {
+      position: fixed; bottom: 20px; right: 20px; background: var(--wa); color: #05220e;
+      text-decoration: none; font-weight: 700; padding: 12px 18px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45); font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>VENUS SENSUAL</h1>
+  <p>Catálogo de Lencería disponible en tiempo real</p>
+  <div class="socials" id="social-links"></div>
+</header>
+
+<div style="padding: 0 16px;">
+  <div class="info-bar">
+    💳 Pagos: <strong>Efectivo $ • Binance USDT • Pago Móvil (Bs)</strong> &nbsp;|&nbsp; 📦 Entregas y envíos nacionales
+  </div>
+</div>
+
+<section class="controls">
+  <input type="text" id="search" placeholder="Buscar por color, modelo o código..." />
+  <div class="filters" id="size-filters"></div>
+</section>
+
+<main id="catalog" class="grid"></main>
+<div id="status" class="status">Cargando catálogo...</div>
+
+<footer>
+  Por motivos de higiene, las prendas íntimas no tienen cambio ni devolución. Precios en bolívares sujetos a la tasa del día.
+</footer>
+
+<a id="float-wa" class="float-wa" target="_blank" rel="noopener">💬 Pedir por WhatsApp</a>
+
+<script>
+  const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSc8AV1AFtPves1YSXFgggMY0itdIkEA9JVK421pszSzkZmjBGjLXmGzbCf9NKZq66lGPC5xsPGeS3G/pub?gid=510514904&single=true&output=csv";
+  const WHATSAPP_NUM = "584122283498";
+  const LINKTREE_URL = "https://linktr.ee/venus.sensual";
+
+  const socialLinks = document.getElementById("social-links");
+  const redes = [
+    { label: "💬 WhatsApp Business", url: `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent("Hola! Vengo del catálogo de Venus Sensual.")}`, primary: true },
+    { label: "🌐 Nuestras Redes", url: LINKTREE_URL, primary: false }
+  ];
+  redes.forEach(r => {
+    const a = document.createElement("a");
+    a.href = r.url; a.target = "_blank"; a.rel = "noopener"; a.textContent = r.label;
+    if (r.primary) a.className = "primary";
+    socialLinks.appendChild(a);
+  });
+  document.getElementById("float-wa").href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent("Hola! Quiero información sobre el catálogo de Venus Sensual.")}`;
+
+  function parseCSV(text) {
+    const rows = [];
+    let row = [], cell = "", inQuotes = false;
+    for (let i = 0; i < text.length; i++) {
+      const c = text[i], next = text[i + 1];
+      if (c === '"' && inQuotes && next === '"') { cell += '"'; i++; }
+      else if (c === '"') { inQuotes = !inQuotes; }
+      else if (c === "," && !inQuotes) { row.push(cell.trim()); cell = ""; }
+      else if ((c === "\n" || c === "\r") && !inQuotes) {
+        if (cell !== "" || row.length > 0) { row.push(cell.trim()); rows.push(row); row = []; cell = ""; }
+      } else { cell += c; }
+    }
+    if (cell !== "" || row.length > 0) { row.push(cell.trim()); rows.push(row); }
+    return rows;
+  }
+
+  function limpiarBs(valor) {
+    if (!valor) return "";
+    const parte = valor.includes("=") ? valor.split("=").pop().trim() : valor.trim();
+    const sinBs = parte.replace(/bs\.?/gi, "").trim();
+    return sinBs ? `Bs. ${sinBs}` : "";
+  }
+
+  let productos = [];
+  let tallaActiva = "Todas";
+
+  function render() {
+    const q = document.getElementById("search").value.toLowerCase().trim();
+    const cont = document.getElementById("catalog");
+    const status = document.getElementById("status");
+    cont.innerHTML = "";
+
+    const filtrados = productos.filter(p => {
+      const matchTalla = tallaActiva === "Todas" || p.talla === tallaActiva;
+      const matchTexto = !q || p.nombre.toLowerCase().includes(q) || p.sku.toLowerCase().includes(q);
+      return matchTalla && matchTexto;
+    });
+
+    if (filtrados.length === 0) {
+      status.style.display = "block";
+      status.textContent = "No hay prendas disponibles con ese filtro.";
+      return;
+    }
+    status.style.display = "none";
+
+    filtrados.forEach(p => {
+      const card = document.createElement("article");
+      card.className = "card";
+
+      const lineaBs = p.precioBs ? `\n• Pago en Bs: ${p.precioBcv} BCV (${p.precioBs})` : "";
+      const msg = `Hola! Quiero pedir esta prenda de Venus Sensual:\n• ${p.nombre}\n• Código: ${p.sku}\n• Talla: ${p.talla}\n• Oferta Divisas: ${p.precioUsd}${lineaBs}`;
+      const waLink = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
+
+      const thumbsHtml = p.fotos.length > 1
+        ? `<div class="thumbs">${p.fotos.map((f, i) => `<button class="${i === 0 ? 'active' : ''}" data-idx="${i}" aria-label="Foto ${i + 1}"></button>`).join("")}</div>`
+        : "";
+
+      const stockTag = p.stock <= 1
+        ? `<span class="stock-tag">¡Última pieza!</span>`
+        : `<span class="stock-tag ok">Disponible</span>`;
+
+      const bloqueBs = (p.precioBcv || p.precioBs)
+        ? `<div class="price-bs"><span>Pago en Bs (${p.precioBcv} BCV)</span><strong>${p.precioBs}</strong></div>`
+        : "";
+
+      card.innerHTML = `
+        <div class="img-box">
+          ${stockTag}
+          <img src="${p.fotos[0]}" alt="${p.nombre}" loading="lazy" />
+          ${thumbsHtml}
+        </div>
+        <div class="info">
+          <div class="meta"><span>${p.sku}</span><span class="badge">Talla ${p.talla}</span></div>
+          <div class="title">${p.nombre}</div>
+          <div class="prices">
+            <div class="price-offer">
+              <span>Oferta Divisas ($ / USDT)</span>
+              <strong>${p.precioUsd}</strong>
+            </div>
+            ${bloqueBs}
+          </div>
+          <a class="wa-btn" href="${waLink}" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        </div>
+      `;
+
+      const imgEl = card.querySelector("img");
+      const btns = card.querySelectorAll(".thumbs button");
+      let fotoActual = 0;
+
+      function cambiarFoto(idx) {
+        fotoActual = idx;
+        imgEl.src = p.fotos[idx];
+        btns.forEach((b, i) => b.classList.toggle("active", i === idx));
+      }
+
+      btns.forEach(btn => {
+        btn.addEventListener("click", () => cambiarFoto(parseInt(btn.dataset.idx, 10)));
+      });
+
+      if (p.fotos.length > 1) {
+        imgEl.addEventListener("click", () => cambiarFoto((fotoActual + 1) % p.fotos.length));
+      }
+
+      cont.appendChild(card);
+    });
+  }
+
+  function renderFiltros() {
+    const tallas = ["Todas", ...new Set(productos.map(p => p.talla).filter(Boolean))];
+    const cont = document.getElementById("size-filters");
+    cont.innerHTML = "";
+    tallas.forEach(t => {
+      const btn = document.createElement("button");
+      btn.className = "filter-btn" + (t === tallaActiva ? " active" : "");
+      btn.textContent = t === "Todas" ? "Todas las tallas" : `Talla ${t}`;
+      btn.onclick = () => { tallaActiva = t; renderFiltros(); render(); };
+      cont.appendChild(btn);
+    });
+  }
+
+  fetch(`${CSV_URL}&_t=${Date.now()}`)
+    .then(r => r.text())
+    .then(txt => {
+      const rows = parseCSV(txt).slice(1);
+      productos = rows
+        .map(r => ({
+          sku: r[0] || "",
+          nombre: r[1] || "",
+          talla: r[2] || "Única",
+          stock: parseInt(r[3], 10) || 0,
+          precioUsd: r[4] || "",
+          precioBcv: r[5] || "",
+          precioBs: limpiarBs(r[6] || ""),
+          fotos: [r[7], r[8], r[9]].filter(u => u && u.startsWith("http"))
+        }))
+        .filter(p => p.sku && p.fotos.length > 0);
+
+      renderFiltros();
+      render();
+    })
+    .catch(() => {
+      document.getElementById("status").textContent = "Error al cargar el catálogo. Verifica el enlace CSV.";
+    });
+
+  document.getElementById("search").addEventListener("input", render);
+</script>
+</body>
+</html>

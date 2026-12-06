@@ -49,7 +49,7 @@
       font-family: 'Montserrat', sans-serif; font-weight: 900;
       font-size: 1.3rem; letter-spacing: 1px; color: #fff; line-height: 1.1; font-style: italic;
     }
-    .brand span { font-size: 0.68rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1.6px; font-weight: 700; }
+    .brand span { font-size: 0.68rem; color: var(--accent); text-transform: uppercase; letter-spacing: 1.4px; font-weight: 700; }
     .header-actions { display: flex; align-items: center; gap: 8px; }
     .icon-link {
       text-decoration: none; color: var(--text); font-size: 0.78rem; font-weight: 600;
@@ -296,10 +296,10 @@
   <div class="header-inner">
     <div class="brand">
       <h1>LISS SPORT</h1>
-      <span>Activewear &amp; Gym</span>
+      <span>Moda Deportiva &amp; Fitness</span>
     </div>
     <div class="header-actions">
-      <a class="icon-link" href="https://instagram.com/sport.liss" target="_blank" rel="noopener">📸 @sport.liss</a>
+      <a class="icon-link" href="https://linktr.ee/Liss.Sport" target="_blank" rel="noopener">🔗 Redes</a>
       <button class="cart-trigger" id="open-cart-btn">
         🛍️ Carrito <span class="cart-badge" id="cart-count">0</span>
       </button>
@@ -555,7 +555,6 @@
     status.style.display = "none";
 
     filtrados.forEach(g => {
-      // Si hay filtro de talla activo, mostrar primero una variante de esa talla
       const vBase = (tallaActiva !== "Todas" ? g.variantes.find(v => v.talla === tallaActiva) : null) || g.variantes[0];
       const stockTotal = g.variantes.reduce((acc, v) => acc + v.stock, 0);
       const minUsd = Math.min(...g.variantes.map(v => v.usdNum));
@@ -663,7 +662,6 @@
       colorChips.querySelectorAll("[data-sel-color]").forEach(btn => {
         btn.onclick = () => {
           const nuevoColor = btn.dataset.selColor;
-          // Intenta mantener la misma talla si existe en ese color, sino toma la primera del color
           varianteActiva =
             grupoModal.variantes.find(x => x.color === nuevoColor && x.talla === v.talla) ||
             grupoModal.variantes.find(x => x.color === nuevoColor);
@@ -675,7 +673,7 @@
       colorWrap.style.display = "none";
     }
 
-    // Selector de Tallas (marca cuáles existen para el color elegido)
+    // Selector de Tallas
     const sizeWrap = document.getElementById("size-selector-wrap");
     const sizeChips = document.getElementById("size-chips");
     if (grupoModal.tallas.length > 1 || v.talla !== "Única") {

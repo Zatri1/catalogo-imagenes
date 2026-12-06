@@ -4,6 +4,17 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Liss Sport | Tienda Deportiva</title>
+  <meta name="description" content="Catálogo oficial de Liss Sport. Ropa deportiva y accesorios con stock y precios en tiempo real. Entregas en Caracas y envíos nacionales por MRW y Zoom." />
+  <link rel="icon" type="image/png" href="https://lisssport.pages.dev/logo.png" />
+
+  <!-- Vista previa para WhatsApp, Instagram y Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lisssport.pages.dev/" />
+  <meta property="og:title" content="Liss Sport | Tienda Deportiva" />
+  <meta property="og:description" content="Ropa deportiva y accesorios disponibles en tiempo real. Entregas en Los Cortijos (Caracas) y envíos a toda Venezuela." />
+  <meta property="og:image" content="https://lisssport.pages.dev/logo.png" />
+  <meta name="theme-color" content="#090c10" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Montserrat:wght@700;800;900&display=swap" rel="stylesheet">
@@ -401,7 +412,7 @@
 <script>
   // ====== CONFIGURACIÓN LISS SPORT ======
   const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSc8AV1AFtPves1YSXFgggMY0itdIkEA9JVK421pszSzkZmjBGjLXmGzbCf9NKZq66lGPC5xsPGeS3G/pub?gid=1104559686&single=true&output=csv";
-  const WHATSAPP_NUM = "584122283498"; // Si Liss Sport usa otro número, cámbialo aquí (58 + número sin 0)
+  const WHATSAPP_NUM = "584122283498";
 
   const DATOS_PAGO = {
     "Pago Móvil (Bs)": "Banesco (0134) • 0412-3660948 • V-19226132",
@@ -410,11 +421,11 @@
   };
   // ======================================
 
-  let grupos = [];            // Productos agrupados por modelo (antes de "/")
-  let variantesPorSku = {};   // Mapa rápido { sku: variante }
+  let grupos = [];
+  let variantesPorSku = {};
   let categoriaActiva = "Todos";
   let tallaActiva = "Todas";
-  let carrito = {};           // { sku: cantidad }
+  let carrito = {};
 
   let grupoModal = null;
   let varianteActiva = null;
@@ -621,7 +632,6 @@
     });
   }
 
-  // Modal con selector dinámico de Color y Talla
   function abrirModal(grupoId) {
     const g = grupos.find(x => x.id === grupoId);
     if (!g) return;
@@ -650,7 +660,6 @@
       bsBox.style.display = "none";
     }
 
-    // Selector de Colores
     const colorWrap = document.getElementById("color-selector-wrap");
     const colorChips = document.getElementById("color-chips");
     if (grupoModal.colores.length > 1 || v.color !== "Estándar") {
@@ -673,7 +682,6 @@
       colorWrap.style.display = "none";
     }
 
-    // Selector de Tallas
     const sizeWrap = document.getElementById("size-selector-wrap");
     const sizeChips = document.getElementById("size-chips");
     if (grupoModal.tallas.length > 1 || v.talla !== "Única") {
@@ -697,19 +705,16 @@
       sizeWrap.style.display = "none";
     }
 
-    // Botón directo WhatsApp
     const detalleColor = v.color !== "Estándar" ? ` | Color: ${v.color}` : "";
     const msgDirecto = `¡Hola Liss Sport! Quiero pedir este producto:\n• ${v.modelo}${detalleColor}\n• Código: ${v.sku}\n• Talla: ${v.talla}\n• Oferta Divisas: ${fmtUsd(v.usdNum)}${v.bsNum > 0 ? `\n• Pago en Bs: ${fmtBs(v.bsNum)} (${fmtUsd(v.bcvNum)} BCV)` : ""}`;
     document.getElementById("modal-direct-wa").href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msgDirecto)}`;
 
-    // Galería
     const prevBtn = document.getElementById("gal-prev");
     const nextBtn = document.getElementById("gal-next");
     prevBtn.style.display = v.fotos.length > 1 ? "block" : "none";
     nextBtn.style.display = v.fotos.length > 1 ? "block" : "none";
     actualizarFotoModal();
 
-    // Botón Agregar
     const cant = carrito[v.sku] || 0;
     const addBtn = document.getElementById("modal-add-btn");
     if (cant >= v.stock) addBtn.textContent = `✓ Máximo disponible (${cant}) en tu carrito`;
@@ -764,7 +769,6 @@
     renderModal();
   };
 
-  // Carrito
   function agregarAlCarrito(sku) {
     const v = variantesPorSku[sku];
     if (!v) return;
@@ -964,7 +968,6 @@
   });
   document.getElementById("search").addEventListener("input", renderCatalogo);
 
-  // Cargar catálogo en vivo desde Google Sheets
   fetch(`${CSV_URL}&_t=${Date.now()}`)
     .then(r => r.text())
     .then(txt => {

@@ -322,9 +322,24 @@
       background: #100c13; border: 1px dashed #4f385b; border-radius: 10px;
       padding: 10px 12px; font-size: 0.78rem; color: #dfd1e5; display: flex; flex-direction: column; gap: 6px;
     }
+    .pay-actions {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px;
+    }
     .copy-btn {
-      align-self: flex-start; background: var(--surface-2); color: #fff; border: 1px solid var(--border);
-      border-radius: 7px; padding: 5px 10px; font-size: 0.74rem; font-weight: 600; cursor: pointer;
+      background: var(--surface-2); color: #fff; border: 1px solid var(--border);
+      border-radius: 7px; padding: 6px 10px; font-size: 0.74rem; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;
+    }
+    .qr-wrap {
+      display: flex; flex-direction: column; align-items: center; gap: 6px;
+      margin: 6px 0 4px; padding: 8px; background: var(--surface);
+      border-radius: 10px; border: 1px solid var(--border);
+    }
+    .qr-wrap img {
+      width: 100%; max-width: 210px; height: auto; border-radius: 8px; display: block;
+    }
+    .qr-hint {
+      font-size: 0.7rem; color: var(--muted); text-align: center;
     }
     .field-input {
       width: 100%; padding: 9px 11px; border-radius: 9px; border: 1px solid var(--border);
@@ -472,6 +487,7 @@
   const CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSc8AV1AFtPves1YSXFgggMY0itdIkEA9JVK421pszSzkZmjBGjLXmGzbCf9NKZq66lGPC5xsPGeS3G/pub?gid=358825758&single=true&output=csv";
   const WHATSAPP_NUM = "584122283498";
   const CART_KEY = "VENUS_SHARED_CART_V1";
+  const QR_PAGOMOVIL_IMG = "https://raw.githubusercontent.com/Zatri1/catalogo-imagenes/main/qr_pagomovil_wilma.jpeg";
 
   const DATOS_PAGO = {
     "Pago Móvil (Bs)": "Banesco (0134) • 0412-3660948 • V-19226132",
@@ -936,7 +952,18 @@
       <div class="pay-info-box">
         <div>${montoMostrar}</div>
         <div>${esc(datoPagoActual)}</div>
-        ${metodoPago !== "Efectivo $" ? `<button class="copy-btn" id="copy-pay-btn">📋 Copiar datos de pago</button>` : ""}
+        ${metodoPago === "Pago Móvil (Bs)" ? `
+          <div class="qr-wrap">
+            <img src="${esc(QR_PAGOMOVIL_IMG)}" alt="QR Pago Móvil Venus Sensual" loading="lazy" />
+            <span class="qr-hint">Escanea desde otro equipo o ábrelo para guardarlo en tu galería</span>
+          </div>
+        ` : ""}
+        ${metodoPago !== "Efectivo $" ? `
+          <div class="pay-actions">
+            <button type="button" class="copy-btn" id="copy-pay-btn">📋 Copiar datos de pago</button>
+            ${metodoPago === "Pago Móvil (Bs)" ? `<a class="copy-btn" href="${esc(QR_PAGOMOVIL_IMG)}" download="QR-PagoMovil-VenusSensual.jpeg" target="_blank" rel="noopener">⬇️ Abrir / Guardar QR</a>` : ""}
+          </div>
+        ` : ""}
       </div>
 
       <div>
